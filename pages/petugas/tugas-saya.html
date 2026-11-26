@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tugas Saya - SIPKJ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/petugas-tugas-saya.css">
+    <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header" onclick="window.location.href='dashboard.html'" style="cursor:pointer;">
+                <div class="sidebar-logo-container">
+                    <div class="sidebar-logo-box">
+                        <img src="../../images/logo-sipkj.png" alt="SIPKJ Logo"
+                             onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;background:#1A365D;color:white;font-weight:800;font-size:14px;width:100%;height:100%;border-radius:8px;\'>SIPKJ</div>';">
+                    </div>
+                    <div class="sidebar-brand">
+                        <h2>SIPKJ</h2>
+                        <p>Sistem Pengaduan<br>Kerusakan Jalan</p>
+                    </div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    Dashboard
+                </a>
+                <a href="tugas-saya.html" class="nav-item active">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg>
+                    Tugas Saya
+                </a>
+                <a href="riwayat-tugas.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><path d="M12 7v5l4 2"/></svg>
+                    Riwayat Tugas
+                </a>
+                <a href="profil.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    Profil
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="logout-btn" onclick="handleLogout()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    Logout
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-area">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="menu-toggle" onclick="toggleSidebar()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+                            <line x1="3" y1="6" x2="21" y2="6"/>
+                            <line x1="3" y1="12" x2="21" y2="12"/>
+                            <line x1="3" y1="18" x2="21" y2="18"/>
+                        </svg>
+                    </button>
+                    <h1 class="topbar-title">Tugas Saya</h1>
+                </div>
+                <div class="topbar-right">
+                    <div class="user-profile">
+                        <div class="user-avatar">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </div>
+                        <div class="user-info">
+                            <span class="user-name" id="petugasName">Memuat...</span>
+                            <span class="user-role">Petugas Lapangan</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-area page-content">
+                <div class="page-header">
+                    <div class="page-header-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/>
+                            <rect x="9" y="3" width="6" height="4" rx="1"/>
+                            <path d="M9 14l2 2 4-4"/>
+                        </svg>
+                    </div>
+                    <div class="page-header-text">
+                        <h2>Tugas Saya</h2>
+                        <p>Kelola dan selesaikan tugas pengaduan lapangan yang telah ditugaskan kepada Anda.</p>
+                    </div>
+                </div>
+
+                <div class="content-grid">
+                    <!-- LEFT: Table -->
+                    <div class="task-card">
+                        <div class="table-filters">
+                            <div class="filter-control">
+                                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                <select id="filterLokasi">
+                                    <option value="">Semua Lokasi</option>
+                                    <option value="Ternate Utara">Ternate Utara</option>
+                                    <option value="Ternate Tengah">Ternate Tengah</option>
+                                    <option value="Ternate Selatan">Ternate Selatan</option>
+                                    <option value="Ternate Barat">Ternate Barat</option>
+                                    <option value="Pulau Ternate">Pulau Ternate</option>
+                                </select>
+                            </div>
+                            <div class="filter-control">
+                                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+                                <select id="filterPrioritas">
+                                    <option value="">Semua Prioritas</option>
+                                    <option value="Tinggi">Tinggi</option>
+                                    <option value="Sedang">Sedang</option>
+                                    <option value="Rendah">Rendah</option>
+                                </select>
+                            </div>
+                            <button class="reset-btn" onclick="resetFilters()">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><polyline points="23 20 23 14 17 14"/><path d="M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15"/></svg>
+                                Reset
+                            </button>
+                        </div>
+
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 40px;">NO</th>
+                                        <th>JUDUL PENGADUAN</th>
+                                        <th>LOKASI</th>
+                                        <th>PRIORITAS</th>
+                                        <th style="width: 90px; text-align: center;">AKSI</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="taskTableBody">
+                                    <tr>
+                                        <td colspan="5" style="text-align:center; padding: 40px; color: #94a3b8;">Memuat data tugas...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT: Detail Panel -->
+                    <div class="detail-card" id="detailPanel">
+                        <div class="detail-heading">
+                            <div>
+                                <div class="eyebrow">RINCIAN TUGAS</div>
+                                <h3 id="detailTitle">Pilih tugas untuk melihat detail</h3>
+                            </div>
+                            <span class="detail-priority" id="detailPriority" style="display:none;">● -</span>
+                        </div>
+                        
+                        <div class="progress-card" id="progressCard" style="display:none;">
+                            <div class="progress-track" id="progressTrack" style="width: 0%;"></div>
+                            <div class="progress-step" id="step1">
+                                <div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+                                <span>Diajukan</span>
+                            </div>
+                            <div class="progress-step" id="step2">
+                                <div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+                                <span>Diverifikasi</span>
+                            </div>
+                            <div class="progress-step" id="step3">
+                                <div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+                                <span>Proses</span>
+                            </div>
+                            <div class="progress-step" id="step4">
+                                <div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+                                <span>Selesai</span>
+                            </div>
+                        </div>
+
+                        <div class="detail-info-grid" id="detailInfoGrid" style="display:none;">
+                            <div class="mini-info">
+                                <span>Tenggat Waktu</span>
+                                <strong id="detailDeadline">-</strong>
+                            </div>
+                            <div class="mini-info">
+                                <span>Status Sekarang</span>
+                                <strong id="detailStatus">-</strong>
+                            </div>
+                        </div>
+
+                        <div class="description" id="detailDescSection" style="display:none;">
+                            <h3>Deskripsi</h3>
+                            <p id="detailDesc">-</p>
+                        </div>
+
+                        <div class="location-detail" id="detailLocSection" style="display:none;">
+                            <div class="location-title">
+                                <h3>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                                        <circle cx="12" cy="10" r="3"/>
+                                    </svg>
+                                    Lokasi
+                                </h3>
+                            </div>
+                            <p id="detailLocation">-</p>
+                            <span id="detailArea" style="color:#64748b; font-size:13px;">-</span>
+                        </div>
+
+                        <button class="update-btn" id="btnUpdateStatus" style="display:none;" onclick="updateStatus()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                                <polyline points="23 4 23 10 17 10"/>
+                                <polyline points="1 20 1 14 7 14"/>
+                                <path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/>
+                            </svg>
+                            Update Status Tugas
+                        </button>
+                    </div>
+                </div>
+            </div> 
+            
+            <footer class="footer">
+                © 2026 SIPKJ. Sistem Pengaduan Kerusakan Jalan. Hak Cipta Dilindungi.
+            </footer>
+        </main>
+    </div>
+
+    <script
+    <script src="../../js/config.js"></script>
+
+    <script src="../../js/user-helper.js"></script>
+    <script src="../../js/petugas-tugas-saya.js"></script>
+
+    <!-- NORMALKAN TEKS & WARNA AGAR SESUAI FIGMA -->
+    <script>
+    (function () {
+        function fixDetail() {
+            var bp = document.getElementById('detailPriority');
+            if (bp && bp.style.display !== 'none') {
+                var raw = (bp.textContent || '').replace('●', '').trim();
+                if (raw && raw.indexOf('Prioritas') === -1) {
+                    bp.textContent = '● Prioritas ' + raw;
+                }
+            }
+
+            var st = document.getElementById('detailStatus');
+            if (st) {
+                var txt = (st.textContent || '').trim();
+                if (txt.toLowerCase().indexOf('proses') !== -1 && txt !== '● Dalam Proses') {
+                    st.innerHTML = '<span style="color:#1A365D;font-weight:700">● Dalam Proses</span>';
+                } else if ((txt.toLowerCase().indexOf('verif') !== -1 || txt.toLowerCase().indexOf('siap') !== -1) && txt !== '● Diverifikasi') {
+                    st.innerHTML = '<span style="color:#10b981;font-weight:700">● Diverifikasi</span>';
+                } else if (txt.toLowerCase().indexOf('selesai') !== -1 && txt !== '● Selesai') {
+                    st.innerHTML = '<span style="color:#10b981;font-weight:700">● Selesai</span>';
+                }
+            }
+
+            document.querySelectorAll('.mini-info > span').forEach(function (s) {
+                if (s.textContent.trim() === 'Status') s.textContent = 'Status Sekarang';
+            });
+
+            var btn = document.getElementById('btnUpdateStatus');
+            if (btn && btn.textContent.indexOf('Update Status Tugas') === -1) {
+                btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg> Update Status Tugas';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            fixDetail();
+            var panel = document.getElementById('detailPanel');
+            if (panel) {
+                new MutationObserver(fixDetail)
+                    .observe(panel, { childList: true, subtree: true, characterData: true });
+            }
+        });
+    })();
+    </script>
+
+    <!-- GARIS-3 BERFUNGSI DI DESKTOP -->
+    <script>
+    function toggleSidebar() {
+        var sidebar  = document.getElementById('sidebar');
+        var mainArea = document.querySelector('.main-area');
+        if (!sidebar) return;
+
+        if (window.innerWidth <= 900) {
+            sidebar.classList.toggle('active');
+        } else {
+            sidebar.classList.toggle('collapsed');
+            if (mainArea) mainArea.classList.toggle('shifted');
+        }
+    }
+    </script>
+
+</body>
+</html>

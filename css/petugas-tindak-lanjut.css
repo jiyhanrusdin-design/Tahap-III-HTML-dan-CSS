@@ -1,0 +1,402 @@
+/* =========================================
+   RESET & BASE
+   ========================================= */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: #1e293b;
+    background: #f5f7fa;
+    line-height: 1.5;
+}
+a { text-decoration: none; color: inherit; }
+button { font-family: inherit; cursor: pointer; }
+
+.app-container { display: flex; min-height: 100vh; }
+
+/* =========================================
+   SIDEBAR (STANDAR 280px - TIDAK BERUBAH)
+   ========================================= */
+.sidebar {
+    width: 280px;
+    min-width: 280px;
+    background: linear-gradient(180deg, #1a2744 0%, #1e3a6e 100%);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    z-index: 100;
+    transition: transform 0.3s ease;
+}
+.sidebar-header { padding: 24px 20px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.sidebar-logo-container { display: flex; align-items: center; gap: 14px; }
+.sidebar-logo-box {
+    width: 70px; height: 70px; background: #fff; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 4px;
+}
+.sidebar-logo-box img { width: 100%; height: 100%; object-fit: contain; }
+.sidebar-brand h2 { font-size: 22px; font-weight: 800; margin: 0 0 4px 0; line-height: 1.2; }
+.sidebar-brand p { font-size: 11px; color: rgba(255,255,255,0.7); margin: 0; line-height: 1.3; }
+
+.sidebar-nav { flex: 1; padding: 20px 12px; overflow-y: auto; }
+.nav-item {
+    display: flex; align-items: center; gap: 14px; padding: 14px 18px;
+    border-radius: 10px; color: rgba(255,255,255,0.7); font-size: 15px;
+    font-weight: 500; margin-bottom: 4px; transition: all 0.2s;
+}
+.nav-item:hover { background: rgba(255,255,255,0.1); color: white; }
+.nav-item.active { background: rgba(255,255,255,0.15); color: white; font-weight: 600; }
+.nav-item svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+.sidebar-footer { padding: 16px; border-top: 1px solid rgba(255,255,255,0.1); margin-top: auto; }
+.logout-btn {
+    display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 10px;
+    color: rgba(255,255,255,0.7); font-size: 15px; background: none; border: none; width: 100%; text-align: left;
+}
+.logout-btn:hover { background: rgba(239,68,68,0.15); color: #ef4444; }
+.logout-btn svg { width: 20px; height: 20px; }
+
+/* =========================================
+   MAIN WRAPPER (DIKECILKAN SEDIKIT)
+   ========================================= */
+.main-wrapper {
+    margin-left: 280px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: #f5f7fa;
+}
+
+.topbar {
+    height: 60px;
+    background: white;
+    padding: 0 24px; /* Dikecilkan dari 32px */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #e2e8f0;
+}
+.page-heading .breadcrumb { font-size: 12px; color: #64748b; font-weight: 500; }
+.page-heading h1 { font-size: 18px; font-weight: 700; color: #1e293b; margin-top: 2px; }
+
+.profile-area { display: flex; align-items: center; gap: 12px; }
+.profile-icon {
+    width: 36px; height: 36px; border-radius: 50%; background: #f1f5f9;
+    display: flex; align-items: center; justify-content: center; color: #64748b;
+}
+.profile-info h3 { font-size: 13px; font-weight: 700; color: #1e293b; }
+.profile-info span { font-size: 11px; color: #64748b; }
+
+.content { 
+    flex: 1; 
+    padding: 20px 24px; /* Dikecilkan dari 24px 32px agar lebih compact */
+}
+
+/* =========================================
+   TASK CARD (DIKECILKAN SEDIKIT)
+   ========================================= */
+.task-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px; /* Dikecilkan dari 24px */
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    border: 1px solid #e2e8f0;
+    max-width: 750px; /* Dikecilkan dari 800px agar pas di laptop */
+    margin: 0 auto;
+}
+
+.card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 16px; /* Dikecilkan dari 20px */
+    border-bottom: 1px solid #e2e8f0;
+    margin-bottom: 16px; /* Dikecilkan dari 20px */
+}
+.heading-left { display: flex; align-items: center; gap: 12px; }
+.heading-icon {
+    width: 40px; height: 40px; background: #eff6ff; color: #1e3a5f;
+    border-radius: 10px; display: flex; align-items: center; justify-content: center;
+}
+.card-heading h2 { font-size: 16px; font-weight: 700; color: #1e293b; }
+
+.priority-badge {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+.priority-badge.high { background: #fef2f2; color: #e11d48; }
+.priority-badge.medium { background: #fffbeb; color: #d97706; }
+.priority-badge.low { background: #f0fdf4; color: #059669; }
+
+.task-title h1 { font-size: 20px; font-weight: 800; color: #0f172a; margin-bottom: 6px; } /* Dikecilkan dari 22px */
+.deadline { display: flex; align-items: center; gap: 8px; color: #64748b; font-size: 13px; }
+.deadline strong { color: #1e293b; }
+
+.current-status {
+    margin-top: 16px; /* Dikecilkan dari 20px */
+    padding: 10px 14px; /* Dikecilkan dari 12px 16px */
+    background: #f8fafc;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.status-label { font-size: 12px; font-weight: 600; color: #64748b; }
+.received-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    background: #dbeafe;
+    color: #2563eb;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+.status-dot { width: 8px; height: 8px; background: #2563eb; border-radius: 50%; }
+
+/* TIMELINE */
+.progress-timeline {
+    display: flex;
+    justify-content: space-between;
+    margin: 24px 0; /* Dikecilkan dari 32px 0 */
+    position: relative;
+}
+.progress-timeline::before {
+    content: '';
+    position: absolute;
+    top: 14px;
+    left: 40px;
+    right: 40px;
+    height: 2px;
+    background: #e2e8f0;
+    z-index: 0;
+}
+.progress-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+    z-index: 1;
+    flex: 1;
+}
+.step-circle {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #94a3b8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid white;
+    box-shadow: 0 0 0 2px #e2e8f0;
+}
+.progress-step.completed .step-circle { background: #10b981; color: white; box-shadow: 0 0 0 2px #10b981; }
+.progress-step.pending.active .step-circle { background: #3b82f6; color: white; box-shadow: 0 0 0 2px #3b82f6; }
+.progress-step span { font-size: 12px; font-weight: 600; color: #94a3b8; }
+.progress-step.completed span, .progress-step.pending.active span { color: #1e293b; }
+
+/* INFORMATION SECTIONS */
+.information-section { margin-bottom: 20px; } /* Dikecilkan dari 24px */
+.section-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.section-title { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: #1e293b; }
+.section-title svg { color: #3b82f6; }
+.maps-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 600; color: #2563eb;
+}
+.maps-link:hover { text-decoration: underline; }
+
+.address-row p { font-size: 14px; color: #334155; font-weight: 500; margin-bottom: 4px; }
+.address-row span { font-size: 12px; color: #64748b; }
+
+.description-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 14px; /* Dikecilkan dari 16px */
+}
+.description-box p { font-size: 13px; color: #475569; line-height: 1.6; }
+
+/* WORK BUTTON */
+.work-button {
+    width: 100%;
+    padding: 12px; /* Dikecilkan dari 14px */
+    background: #1e3a5f;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 24px; /* Dikecilkan dari 32px */
+    transition: all 0.3s;
+}
+.work-button:hover { background: #0f172a; transform: translateY(-1px); }
+.work-button.working { background: #d97706; cursor: wait; }
+.work-button.done { background: #059669; cursor: default; }
+
+/* FOOTER */
+.footer {
+    height: 60px;
+    background: white;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+    font-size: 12px;
+    margin-top: auto;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .sidebar { transform: translateX(-100%); transition: transform 0.3s; }
+    .sidebar.active { transform: translateX(0); }
+    .main-wrapper { margin-left: 0; }
+    .content { padding: 16px; }
+    .topbar { padding: 0 16px; }
+}
+/* =========================================
+   [PERBAIKAN FINAL] OVERIDE & PENYESUAIAN FIGMA
+   (Dipindahkan dari HTML agar kode lebih rapi)
+   ========================================= */
+
+/* 1. Warna Icon & Link menjadi Navy (#1A365D) */
+.section-title svg { color: #1A365D !important; }
+.heading-icon { 
+    color: #1A365D !important; 
+    background: #eef2ff !important; 
+}
+.maps-link { color: #1A365D !important; }
+
+/* 2. Badge Status (Diterima/Dalam Proses) */
+.received-badge {
+    background: #eef2ff !important;
+    color: #1A365D !important;
+}
+.received-badge .status-dot { background: #1A365D !important; }
+
+/* 3. Timeline / Progress Step */
+.progress-step.completed .step-circle {
+    background: #10b981 !important;
+    color: white !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+.progress-step.pending .step-circle {
+    background: #eef2f6 !important;
+    color: #94a3b8 !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+.tl-track { display: none !important; } /* Hilangkan garis hijau jika ada */
+
+/* 4. Tombol Kerjakan */
+.work-button {
+    background: #1A365D !important;
+    box-shadow: 0 6px 16px rgba(26, 54, 93, 0.25);
+}
+.work-button:hover { background: #0F172A !important; }
+
+/* 5. Icon Profile di Topbar */
+.profile-icon {
+    background: #1A365D !important;
+    color: white !important;
+}
+.profile-icon svg { stroke: white !important; }
+
+/* ========================================
+   UNIVERSAL PAGE TRANSITION ANIMATIONS (PETUGAS)
+   Menambahkan animasi masuk halus & efek interaktif
+   ======================================== */
+
+/* 1. Animasi Masuk Main Content (Geser dari kanan ke kiri) */
+.main-content {
+    animation: petugasContentFadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes petugasContentFadeIn {
+    0% {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* 2. Animasi Staggered (Elemen muncul berurutan dari bawah) */
+.main-content .page-content > *,
+.main-content > .page-content > * {
+    animation: petugasStaggerFadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0;
+}
+
+/* Delay bertahap untuk setiap elemen anak di dalam page-content */
+.main-content .page-content > *:nth-child(1),
+.main-content > .page-content > *:nth-child(1) { animation-delay: 0.1s; } /* Header */
+.main-content .page-content > *:nth-child(2),
+.main-content > .page-content > *:nth-child(2) { animation-delay: 0.2s; } /* Filter/Card */
+.main-content .page-content > *:nth-child(3),
+.main-content > .page-content > *:nth-child(3) { animation-delay: 0.3s; } /* Tabel/Form */
+.main-content .page-content > *:nth-child(4),
+.main-content > .page-content > *:nth-child(4) { animation-delay: 0.4s; } /* Footer/Paginasi */
+.main-content .page-content > *:nth-child(5),
+.main-content > .page-content > *:nth-child(5) { animation-delay: 0.5s; } /* Elemen tambahan */
+
+@keyframes petugasStaggerFadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 3. Efek Hover Halus pada Baris Tabel */
+table tbody tr, 
+.data-table tbody tr,
+.task-card tbody tr {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+table tbody tr:hover, 
+.data-table tbody tr:hover,
+.task-card tbody tr:hover {
+    background: #f8fafc;
+    transform: translateX(4px);
+}
+
+/* 4. Efek Klik (Active) Halus pada Semua Tombol */
+button, .btn, .btn-primary, .btn-secondary, .view-button, .update-btn, .work-button {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+button:active, .btn:active, .btn-primary:active, .btn-secondary:active, .view-button:active {
+    transform: scale(0.96);
+}
+
+/* 5. Efek Fokus Halus pada Input, Select, dan Textarea */
+input, select, textarea, .bap-textarea {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+input:focus, select:focus, textarea:focus, .bap-textarea:focus {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(26, 54, 93, 0.1);
+}

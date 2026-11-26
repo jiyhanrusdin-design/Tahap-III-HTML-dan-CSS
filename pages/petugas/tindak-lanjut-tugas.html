@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tindak Lanjut Tugas | SIPKJ</title>
+    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="../../css/petugas-tindak-lanjut.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo-container">
+                    <div class="sidebar-logo-box">
+                        <img src="../../images/logo-sipkj.png" alt="SIPKJ Logo"
+                             onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;background:#1e3a5f;color:white;font-weight:800;font-size:14px;width:100%;height:100%;border-radius:8px;\'>SIPKJ</div>';">
+                    </div>
+                    <div class="sidebar-brand">
+                        <h2>SIPKJ</h2>
+                        <p>Sistem Pengaduan<br>Kerusakan Jalan</p>
+                    </div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    Dashboard
+                </a>
+                <a href="tugas-saya.html" class="nav-item active">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg>
+                    Tugas Saya
+                </a>
+                <a href="riwayat-tugas.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><path d="M12 7v5l4 2"/></svg>
+                    Riwayat Tugas
+                </a>
+                <a href="profil.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    Profil
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="logout-btn" onclick="handleLogout()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    Logout
+                </button>
+            </div>
+        </aside>
+
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div class="page-heading">
+                    <span class="breadcrumb">Tugas Saya</span>
+                    <h1>Tindak Lanjut Tugas</h1>
+                </div>
+                <div class="profile-area">
+                    <div class="profile-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    </div>
+                    <div class="profile-info">
+                        <h3 id="petugasName">Memuat...</h3>
+                        <span>Petugas Lapangan</span>
+                    </div>
+                </div>
+            </header>
+
+            <main class="content">
+                <section class="task-card" id="taskCard">
+                    <div class="card-heading">
+                        <div class="heading-left">
+                            <div class="heading-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg>
+                            </div>
+                            <h2>Detail Tugas</h2>
+                        </div>
+                        <span id="priorityBadge" class="priority-badge high">Prioritas Tinggi</span>
+                    </div>
+
+                    <div class="task-title">
+                        <h1 id="taskTitle">Memuat...</h1>
+                        <div class="deadline">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            <span>Tenggat Waktu: <strong id="taskDeadline">-</strong></span>
+                        </div>
+                    </div>
+
+                    <div class="current-status">
+                        <span class="status-label">Status Saat Ini:</span>
+                        <span class="received-badge" id="currentStatusBadge">
+                            <span class="status-dot"></span>
+                            Diterima
+                        </span>
+                    </div>
+
+                    <div class="progress-timeline">
+                        <div class="progress-step completed" id="step1">
+                            <div class="step-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="14" height="14"><polyline points="20 6 9 17 4 12"/></svg></div>
+                            <span>Diajukan</span>
+                        </div>
+                        <div class="progress-step completed" id="step2">
+                            <div class="step-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="14" height="14"><polyline points="20 6 9 17 4 12"/></svg></div>
+                            <span>Diverifikasi</span>
+                        </div>
+                        <div class="progress-step pending active" id="step3">
+                            <div class="step-circle"><span class="step-dot"></span></div>
+                            <span>Proses</span>
+                        </div>
+                        <div class="progress-step pending" id="step4">
+                            <div class="step-circle"><span class="step-dot"></span></div>
+                            <span>Selesai</span>
+                        </div>
+                    </div>
+
+                    <section class="information-section location-section">
+                        <div class="section-heading">
+                            <div class="section-title">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                <h3>Lokasi Pengaduan</h3>
+                            </div>
+                            <a id="mapsLink" href="#" target="_blank" rel="noopener noreferrer" class="maps-link">
+                                Buka di Google Maps
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                            </a>
+                        </div>
+                        <div class="address-row">
+                            <p id="taskLocation">Memuat lokasi...</p>
+                            <span id="taskCity">Memuat wilayah...</span>
+                        </div>
+                    </section>
+
+                    <section class="information-section description-section">
+                        <div class="section-title description-title">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                            <h3>Deskripsi Pengaduan</h3>
+                        </div>
+                        <div class="description-box">
+                            <p id="taskDescription">Memuat deskripsi...</p>
+                        </div>
+                    </section>
+
+                    <button type="button" class="work-button" id="workButton">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><polyline points="20 6 9 17 4 12"/></svg>
+                        <span>Kerjakan</span>
+                    </button>
+                </section>
+            </main>
+
+            <footer class="footer">
+                © 2026 SIPKJ. Sistem Pengaduan Kerusakan Jalan. Hak Cipta Dilindungi.
+            </footer>
+        </div>
+    </div>
+
+    <script src="../../js/config.js"></script>
+    <script src="../../js/user-helper.js"></script>
+    <script src="../../js/petugas-tindak-lanjut.js"></script>
+</body>
+</html>
